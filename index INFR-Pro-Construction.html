@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INFRA PRO CONSTRUCTION – IPC</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0d2340;
+    --navy-mid: #1a3a5c;
+    --navy-light: #234872;
+    --gold: #e8a C20;
+    --gold: #e8a020;
+    --gold-bright: #f5b830;
+    --gold-muted: #c48a10;
+    --white: #ffffff;
+    --off-white: #f4f6f9;
+    --gray: #8a9ab0;
+    --text-dark: #0d1f33;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--white);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 4rem;
+    height: 72px;
+    background: rgba(13, 35, 64, 0.97);
+    backdrop-filter: blur(12px);
+    border-bottom: 2px solid var(--gold);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .nav-logo-img {
+    height: 44px;
+    width: 44px;
+    background: white;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  /* IPC SVG Logo inline */
+  .logo-svg-wrap svg { width: 44px; height: 44px; }
+
+  .nav-brand {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: white;
+    letter-spacing: 0.05em;
+    line-height: 1.1;
+  }
+  .nav-brand span { color: var(--gold-bright); }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    transition: color 0.2s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0; right: 0;
+    height: 2px;
+    background: var(--gold-bright);
+    transform: scaleX(0);
+    transition: transform 0.2s;
+  }
+  .nav-links a:hover { color: white; }
+  .nav-links a:hover::after { transform: scaleX(1); }
+
+  .nav-cta {
+    background: var(--gold);
+    color: var(--navy) !important;
+    padding: 8px 20px;
+    border-radius: 4px;
+    font-weight: 700 !important;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--gold-bright) !important; }
+  .nav-cta::after { display: none !important; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    background: var(--navy);
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .hero-grid-bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(232,160,32,0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(232,160,32,0.07) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero-diagonal {
+    position: absolute;
+    bottom: 0; right: 0;
+    width: 55%;
+    height: 100%;
+    background: linear-gradient(135deg, transparent 30%, rgba(26,58,92,0.6) 100%);
+    clip-path: polygon(25% 0%, 100% 0%, 100% 100%, 0% 100%);
+  }
+
+  .hero-stripe {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 6px;
+    background: linear-gradient(90deg, var(--gold) 0%, var(--gold-bright) 60%, transparent 100%);
+  }
+
+  .hero-road {
+    position: absolute;
+    bottom: 0; right: 5%;
+    width: 48%;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--gold) 40%, var(--gold-bright) 70%, transparent);
+    opacity: 0.6;
+  }
+
+  /* Floating shapes */
+  .shape {
+    position: absolute;
+    border-radius: 2px;
+    opacity: 0.08;
+    background: var(--gold-bright);
+  }
+  .shape-1 { width: 180px; height: 180px; top: 10%; right: 15%; transform: rotate(15deg); }
+  .shape-2 { width: 80px; height: 80px; top: 60%; right: 8%; transform: rotate(45deg); }
+  .shape-3 { width: 120px; height: 120px; bottom: 20%; right: 30%; transform: rotate(-20deg); opacity: 0.05; }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 0 4rem;
+    max-width: 780px;
+    animation: heroFadeIn 0.9s ease-out both;
+  }
+
+  @keyframes heroFadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-eyebrow {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    font-size: 0.85rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold-bright);
+    margin-bottom: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 36px; height: 2px;
+    background: var(--gold-bright);
+  }
+
+  .hero-logo-large {
+    margin-bottom: 2rem;
+  }
+
+  .hero-logo-large img {
+    height: 90px;
+    filter: drop-shadow(0 4px 24px rgba(232,160,32,0.4));
+  }
+
+  /* Inline IPC logo placeholder */
+  .ipc-logo-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: white;
+    border-radius: 10px;
+    padding: 8px 16px;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 30px rgba(232,160,32,0.35);
+  }
+  .ipc-logo-inline .ipc-icon {
+    font-size: 2rem;
+  }
+  .ipc-logo-inline .ipc-text-wrap {
+    line-height: 1.1;
+  }
+  .ipc-logo-inline .ipc-abbr {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 1.6rem;
+    color: var(--navy);
+    letter-spacing: 0.05em;
+  }
+  .ipc-logo-inline .ipc-full {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--navy-mid);
+  }
+
+  h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    line-height: 1.0;
+    color: white;
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+  }
+  h1 em {
+    font-style: normal;
+    color: var(--gold-bright);
+  }
+
+  .hero-sub {
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.7;
+    max-width: 520px;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--navy);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 14px 32px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--gold-bright); transform: translateY(-2px); }
+
+  .btn-outline {
+    background: transparent;
+    color: white;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    font-size: 1rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 13px 32px;
+    border: 2px solid rgba(255,255,255,0.4);
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: border-color 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+  .btn-outline:hover { border-color: white; transform: translateY(-2px); }
+
+  .hero-stats {
+    position: absolute;
+    bottom: 3rem;
+    right: 4rem;
+    z-index: 2;
+    display: flex;
+    gap: 3rem;
+    animation: heroFadeIn 0.9s 0.3s ease-out both;
+  }
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 2.4rem;
+    color: var(--gold-bright);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.55);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-top: 4px;
+  }
+
+  /* ── SECTION UTILS ── */
+  section { padding: 6rem 4rem; }
+
+  .section-tag {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    font-size: 0.8rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-tag::before {
+    content: '';
+    display: inline-block;
+    width: 28px; height: 2px;
+    background: var(--gold);
+  }
+
+  h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2rem, 4vw, 3rem);
+    text-transform: uppercase;
+    line-height: 1.1;
+    color: var(--navy);
+    margin-bottom: 1rem;
+  }
+  h2 span { color: var(--gold); }
+
+  /* ── ABOUT ── */
+  #about {
+    background: var(--off-white);
+    position: relative;
+    overflow: hidden;
+  }
+
+  #about::before {
+    content: 'IPC';
+    position: absolute;
+    right: -2rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 18rem;
+    color: rgba(13,35,64,0.04);
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .about-text p {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: #3a4a5c;
+    margin-bottom: 1.2rem;
+  }
+
+  .about-visual {
+    position: relative;
+  }
+
+  .about-card {
+    background: var(--navy);
+    color: white;
+    border-radius: 8px;
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .about-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-bright));
+  }
+
+  .about-card-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+  }
+  .about-card h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1.4rem;
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+    color: var(--gold-bright);
+  }
+  .about-card p { font-size: 0.92rem; line-height: 1.7; color: rgba(255,255,255,0.75); }
+
+  .about-card-secondary {
+    background: var(--gold);
+    color: var(--navy);
+    border-radius: 8px;
+    padding: 1.5rem 2rem;
+    margin-top: 1rem;
+  }
+  .about-card-secondary h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    color: var(--navy);
+    margin-bottom: 0.5rem;
+  }
+  .about-card-secondary p { font-size: 0.88rem; color: rgba(13,35,64,0.8); }
+
+  /* ── SERVICES ── */
+  #services {
+    background: var(--navy);
+    position: relative;
+    overflow: hidden;
+  }
+
+  #services::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-bright), transparent);
+  }
+
+  #services .section-tag { color: var(--gold-bright); }
+  #services .section-tag::before { background: var(--gold-bright); }
+  #services h2 { color: white; }
+  #services h2 span { color: var(--gold-bright); }
+
+  .services-intro {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.6);
+    max-width: 560px;
+    line-height: 1.7;
+    margin-bottom: 3.5rem;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    max-width: 1200px;
+  }
+
+  .service-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 8px;
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, border-color 0.3s, background 0.3s;
+    cursor: default;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 0; height: 3px;
+    background: var(--gold-bright);
+    transition: width 0.4s ease;
+  }
+  .service-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(232,160,32,0.3);
+    background: rgba(255,255,255,0.07);
+  }
+  .service-card:hover::before { width: 100%; }
+
+  .service-icon {
+    width: 56px; height: 56px;
+    background: rgba(232,160,32,0.12);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+    transition: background 0.3s;
+  }
+  .service-card:hover .service-icon { background: rgba(232,160,32,0.22); }
+
+  .service-card h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1.3rem;
+    text-transform: uppercase;
+    color: white;
+    margin-bottom: 0.8rem;
+    letter-spacing: 0.03em;
+  }
+  .service-card p {
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.7;
+  }
+
+  .service-badge {
+    display: inline-block;
+    margin-top: 1.2rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold-bright);
+    border: 1px solid rgba(245,184,48,0.35);
+    padding: 3px 10px;
+    border-radius: 2px;
+  }
+
+  /* ── VALUE PROPS ── */
+  #valeur {
+    background: white;
+    position: relative;
+  }
+
+  .valeur-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .valeur-items {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .valeur-item {
+    display: flex;
+    gap: 1.2rem;
+    align-items: flex-start;
+  }
+
+  .valeur-num {
+    flex-shrink: 0;
+    width: 42px; height: 42px;
+    background: var(--navy);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 1rem;
+    color: var(--gold-bright);
+  }
+
+  .valeur-item-text h4 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    color: var(--navy);
+    margin-bottom: 0.3rem;
+    letter-spacing: 0.04em;
+  }
+  .valeur-item-text p {
+    font-size: 0.9rem;
+    color: #5a6a7a;
+    line-height: 1.6;
+  }
+
+  .valeur-visual {
+    position: sticky;
+    top: 6rem;
+  }
+
+  .problem-box {
+    background: var(--off-white);
+    border-left: 4px solid var(--gold);
+    border-radius: 0 8px 8px 0;
+    padding: 2rem 2.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .problem-box h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    color: var(--navy);
+    margin-bottom: 1rem;
+    letter-spacing: 0.05em;
+  }
+  .problem-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+  .problem-list li {
+    font-size: 0.9rem;
+    color: #4a5a6a;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    line-height: 1.5;
+  }
+  .problem-list li::before {
+    content: '→';
+    color: var(--gold);
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .solution-box {
+    background: var(--navy);
+    border-radius: 8px;
+    padding: 2rem 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .solution-box::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-bright));
+  }
+  .solution-box h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    color: var(--gold-bright);
+    margin-bottom: 1rem;
+  }
+  .solution-box p {
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.7;
+  }
+
+  /* ── CLIENTS ── */
+  #clients {
+    background: var(--off-white);
+    text-align: center;
+  }
+
+  #clients h2 { margin: 0 auto 1rem; }
+  #clients .section-tag { justify-content: center; }
+  #clients .section-tag::before { display: none; }
+
+  .clients-sub {
+    font-size: 1rem;
+    color: #5a6a7a;
+    max-width: 500px;
+    margin: 0 auto 3.5rem;
+    line-height: 1.7;
+  }
+
+  .clients-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .client-card {
+    background: white;
+    border-radius: 8px;
+    padding: 2.5rem 2rem;
+    text-align: center;
+    border: 1px solid #e0e8f0;
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .client-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(13,35,64,0.12);
+  }
+  .client-card-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+  .client-card h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    color: var(--navy);
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.04em;
+  }
+  .client-card p { font-size: 0.85rem; color: #6a7a8a; line-height: 1.6; }
+
+  /* ── CONTACT ── */
+  #contact {
+    background: var(--navy);
+    position: relative;
+    overflow: hidden;
+  }
+  #contact::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-bright), transparent);
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    align-items: start;
+  }
+
+  #contact .section-tag { color: var(--gold-bright); }
+  #contact .section-tag::before { background: var(--gold-bright); }
+  #contact h2 { color: white; }
+  #contact h2 span { color: var(--gold-bright); }
+
+  #contact p.contact-lead {
+    color: rgba(255,255,255,0.6);
+    font-size: 0.95rem;
+    line-height: 1.7;
+    margin-top: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .contact-info-items {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+  .contact-info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  .contact-info-icon {
+    width: 38px; height: 38px;
+    background: rgba(232,160,32,0.15);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+  .contact-info-item h4 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--gold-bright);
+    margin-bottom: 2px;
+  }
+  .contact-info-item p { font-size: 0.9rem; color: rgba(255,255,255,0.65); }
+
+  .contact-form {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px;
+    padding: 2.5rem;
+  }
+  .form-group { margin-bottom: 1.2rem; }
+  .form-group label {
+    display: block;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 6px;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 4px;
+    padding: 10px 14px;
+    color: white;
+    font-family: 'Barlow', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s;
+    -webkit-appearance: none;
+  }
+  .form-group select option { background: var(--navy); color: white; }
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: rgba(255,255,255,0.25); }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--gold);
+  }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  .btn-submit {
+    width: 100%;
+    background: var(--gold);
+    color: var(--navy);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 1rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 14px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    margin-top: 0.5rem;
+  }
+  .btn-submit:hover { background: var(--gold-bright); transform: translateY(-1px); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #070f1a;
+    padding: 2.5rem 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 2px solid rgba(232,160,32,0.2);
+  }
+
+  .footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .footer-logo-box {
+    background: white;
+    border-radius: 6px;
+    width: 40px; height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 1.1rem;
+    color: var(--navy);
+  }
+
+  .footer-brand {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.5);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    line-height: 1.3;
+  }
+  .footer-brand strong { color: white; display: block; }
+
+  .footer-copy {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.3);
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 1.5rem;
+    list-style: none;
+  }
+  .footer-links a {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.35);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--gold-bright); }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 0 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .about-grid, .valeur-grid, .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .services-grid { grid-template-columns: 1fr; }
+    .clients-grid { grid-template-columns: 1fr; }
+    h1 { font-size: 2.5rem; }
+    .hero-stats { position: static; margin-top: 3rem; flex-wrap: wrap; gap: 1.5rem; }
+    .hero-content { padding: 0 1.5rem; padding-top: 6rem; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; padding: 2rem 1.5rem; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="nav-logo-img">
+      <!-- Inline SVG replication of IPC logo -->
+      <svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+        <!-- Buildings -->
+        <rect x="8" y="22" width="7" height="28" fill="#0d2340"/>
+        <rect x="17" y="14" width="7" height="36" fill="#0d2340"/>
+        <rect x="26" y="18" width="7" height="32" fill="#0d2340"/>
+        <!-- Road sweep -->
+        <path d="M6 52 Q30 42 54 52" stroke="#e8a020" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <!-- IPC text placeholder -->
+        <text x="36" y="36" font-family="Arial Black" font-weight="900" font-size="14" fill="#0d2340">IPC</text>
+      </svg>
+    </div>
+    <div class="nav-brand">
+      <span>INFRA PRO</span><br>CONSTRUCTION
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about">À propos</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#valeur">Valeur ajoutée</a></li>
+    <li><a href="#clients">Clients</a></li>
+    <li><a href="#contact" class="nav-cta">Nous contacter</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-diagonal"></div>
+  <div class="shape shape-1"></div>
+  <div class="shape shape-2"></div>
+  <div class="shape shape-3"></div>
+  <div class="hero-stripe"></div>
+  <div class="hero-road"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">Manitoba, Canada · Infrastructures publiques</div>
+
+    <!-- Logo IPC en grand -->
+    <div class="ipc-logo-inline">
+      <svg viewBox="0 0 55 55" width="55" height="55" xmlns="http://www.w3.org/2000/svg">
+        <rect x="4" y="20" width="8" height="28" fill="#0d2340" rx="1"/>
+        <rect x="14" y="12" width="8" height="36" fill="#0d2340" rx="1"/>
+        <rect x="24" y="16" width="8" height="32" fill="#0d2340" rx="1"/>
+        <path d="M2 50 Q27 39 53 50" stroke="#e8a020" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      </svg>
+      <div class="ipc-text-wrap">
+        <div class="ipc-abbr">IPC</div>
+        <div class="ipc-full">INFRA PRO CONSTRUCTION</div>
+      </div>
+    </div>
+
+    <h1>Bâtir les<br><em>Infrastructures</em><br>de Demain</h1>
+    <p class="hero-sub">PME spécialisée en travaux publics au Manitoba — construction routière, réhabilitation d'infrastructures, réseaux de gaz et d'électricité.</p>
+    <div class="hero-actions">
+      <a href="#services" class="btn-primary">Nos services</a>
+      <a href="#contact" class="btn-outline">Obtenir un devis</a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-num">3</div>
+      <div class="stat-label">Spécialités</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">1</div>
+      <div class="stat-label">Interlocuteur unique</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">MB</div>
+      <div class="stat-label">Manitoba</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <div class="section-tag">Qui sommes-nous</div>
+      <h2>Une PME au cœur des <span>infrastructures</span> du Manitoba</h2>
+      <p>INFRA PRO CONSTRUCTION (IPC) est une entreprise de travaux publics établie au Manitoba, offrant une approche intégrée regroupant trois spécialités complémentaires sous un même toit.</p>
+      <p>Nous répondons aux besoins croissants des municipalités, promoteurs immobiliers et entreprises privées en matière d'infrastructures fiables, sécuritaires et durables.</p>
+      <p>Notre modèle repose sur une meilleure coordination des chantiers, une réduction des délais d'exécution et une optimisation des coûts pour nos clients.</p>
+    </div>
+    <div class="about-visual reveal">
+      <div class="about-card">
+        <div class="about-card-icon">🏗️</div>
+        <h3>Approche intégrée</h3>
+        <p>Trois spécialités — routes, gaz, électricité — gérées par un seul partenaire de confiance pour simplifier vos projets et maximiser l'efficacité.</p>
+      </div>
+      <div class="about-card-secondary">
+        <h3>📍 Zone de service</h3>
+        <p>Opérant à travers tout le Manitoba, avec une équipe technique et commerciale structurée pour accompagner vos projets à court et long terme.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-tag">Ce que nous faisons</div>
+  <h2>Nos <span>Services</span></h2>
+  <p class="services-intro">Trois domaines d'expertise complémentaires pour couvrir l'ensemble de vos besoins en infrastructure.</p>
+
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-icon">🛣️</div>
+      <h3>Construction Routière</h3>
+      <p>Conception, construction et réhabilitation de routes, chaussées et voies publiques selon les plus hauts standards de qualité et de sécurité.</p>
+      <span class="service-badge">Routes · Chaussées · Voirie</span>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">⚡</div>
+      <h3>Réseaux Électriques</h3>
+      <p>Installation, raccordement et maintenance de réseaux électriques souterrains et aériens pour les secteurs municipal et privé.</p>
+      <span class="service-badge">Installation · Maintenance · Raccordement</span>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">🔧</div>
+      <h3>Réseaux de Gaz</h3>
+      <p>Pose et entretien de conduites de gaz naturel, conformément aux réglementations en vigueur, pour une distribution sécurisée et durable.</p>
+      <span class="service-badge">Distribution · Sécurité · Conformité</span>
+    </div>
+  </div>
+</section>
+
+<!-- VALEUR AJOUTÉE -->
+<section id="valeur">
+  <div class="valeur-grid">
+    <div class="reveal">
+      <div class="section-tag">Notre valeur ajoutée</div>
+      <h2>Pourquoi choisir <span>IPC</span> ?</h2>
+      <div class="valeur-items">
+        <div class="valeur-item">
+          <div class="valeur-num">01</div>
+          <div class="valeur-item-text">
+            <h4>Interlocuteur unique</h4>
+            <p>Un seul partenaire pour vos routes, gaz et électricité — fini la multiplication des prestataires.</p>
+          </div>
+        </div>
+        <div class="valeur-item">
+          <div class="valeur-num">02</div>
+          <div class="valeur-item-text">
+            <h4>Respect des délais</h4>
+            <p>Engagement ferme sur les échéanciers grâce à une meilleure coordination de nos équipes internes.</p>
+          </div>
+        </div>
+        <div class="valeur-item">
+          <div class="valeur-num">03</div>
+          <div class="valeur-item-text">
+            <h4>Transparence totale</h4>
+            <p>Communication claire sur les coûts, l'avancement des travaux et les éventuels ajustements.</p>
+          </div>
+        </div>
+        <div class="valeur-item">
+          <div class="valeur-num">04</div>
+          <div class="valeur-item-text">
+            <h4>Conformité réglementaire</h4>
+            <p>Toutes nos réalisations respectent strictement les normes techniques et réglementations applicables au Manitoba.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="valeur-visual reveal">
+      <div class="problem-box">
+        <h3>⚠️ Problèmes identifiés sur le marché</h3>
+        <ul class="problem-list">
+          <li>Manque de prestataires polyvalents locaux</li>
+          <li>Retards fréquents dans l'exécution des travaux</li>
+          <li>Mauvaise communication pendant les projets</li>
+          <li>Infrastructures vieillissantes et interruptions de service</li>
+          <li>Multiplicité d'intervenants difficile à coordonner</li>
+        </ul>
+      </div>
+      <div class="solution-box">
+        <h3>✅ Notre réponse</h3>
+        <p>IPC comble ces lacunes en proposant un service centralisé, clair et efficace. Notre approche intégrée élimine les frictions entre prestataires et garantit une livraison professionnelle de chaque projet.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLIENTS -->
+<section id="clients">
+  <div class="section-tag">Nos clients</div>
+  <h2>Qui nous <span>accompagnons</span></h2>
+  <p class="clients-sub">Nos services s'adressent à un large spectre de clients ayant des besoins en infrastructure au Manitoba.</p>
+
+  <div class="clients-grid">
+    <div class="client-card reveal">
+      <div class="client-card-icon">🏛️</div>
+      <h3>Municipalités</h3>
+      <p>Villes et communes cherchant à moderniser leurs infrastructures routières, de gaz et d'électricité.</p>
+    </div>
+    <div class="client-card reveal">
+      <div class="client-card-icon">🏢</div>
+      <h3>Promoteurs immobiliers</h3>
+      <p>Développeurs ayant besoin d'infrastructures viabilisées pour leurs projets résidentiels et commerciaux.</p>
+    </div>
+    <div class="client-card reveal">
+      <div class="client-card-icon">🏭</div>
+      <h3>Entreprises privées</h3>
+      <p>Sociétés nécessitant des travaux d'infrastructure pour leurs sites industriels et commerciaux.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-grid">
+    <div class="reveal">
+      <div class="section-tag">Travaillons ensemble</div>
+      <h2>Contactez <span>IPC</span></h2>
+      <p class="contact-lead">Vous avez un projet d'infrastructure au Manitoba ? Notre équipe est disponible pour étudier votre besoin et vous proposer une solution adaptée.</p>
+
+      <div class="contact-info-items">
+        <div class="contact-info-item">
+          <div class="contact-info-icon">📍</div>
+          <div>
+            <h4>Localisation</h4>
+            <p>Manitoba, Canada</p>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-info-icon">✉️</div>
+          <div>
+            <h4>Courriel</h4>
+            <p><a href="/cdn-cgi/l/email-protection#1871767e775851767e6a79486a775b77766b6c6a6d7b6c717776367b7775" style="color:var(--gold-bright); text-decoration:none;"><span class="__cf_email__" data-cfemail="d1b8bfb7be9198bfb7a3b081a3be92bebfa2a5a3a4b2a5b8bebfffb2bebc">[email&#160;protected]</span></a></p>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-info-icon">🏗️</div>
+          <div>
+            <h4>Secteurs d'intervention</h4>
+            <p>Construction routière · Gaz · Électricité</p>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-info-icon">🤝</div>
+          <div>
+            <h4>Clients</h4>
+            <p>Municipalités · Promoteurs · Entreprises privées</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form reveal">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Prénom</label>
+          <input type="text" placeholder="Jean">
+        </div>
+        <div class="form-group">
+          <label>Nom</label>
+          <input type="text" placeholder="Dupont">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Organisation</label>
+        <input type="text" placeholder="Ville de Winnipeg">
+      </div>
+      <div class="form-group">
+        <label>Courriel</label>
+        <input type="email" placeholder="jean.dupont@organisation.ca">
+      </div>
+      <div class="form-group">
+        <label>Type de projet</label>
+        <select>
+          <option value="">Sélectionner un type</option>
+          <option>Construction / réhabilitation routière</option>
+          <option>Réseau électrique</option>
+          <option>Réseau de gaz</option>
+          <option>Projet multi-infrastructure</option>
+          <option>Autre</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Description du projet</label>
+        <textarea placeholder="Décrivez brièvement votre projet ou votre besoin…"></textarea>
+      </div>
+      <button class="btn-submit">Envoyer ma demande →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">
+    <div class="footer-logo-box">IPC</div>
+    <div class="footer-brand">
+      <strong>INFRA PRO CONSTRUCTION</strong>
+      Manitoba, Canada
+    </div>
+  </div>
+  <div class="footer-copy">© 2026 INFRA PRO CONSTRUCTION. Tous droits réservés.</div>
+  <ul class="footer-links">
+    <li><a href="#about">À propos</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Smooth nav active state
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let curre
